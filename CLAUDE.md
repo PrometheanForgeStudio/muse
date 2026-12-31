@@ -1,0 +1,3 @@
+# Muse
+
+See `AGENTS.md`.
