@@ -1,7 +1,7 @@
 {
   "name": "muse",
   "title": "Muse",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "What creative apps share: media and 3D models, and a production studio.",
   "licence": "Apache-2.0",
   "requires": [
@@ -17,5 +17,18 @@
       "muse"
     ],
     "startup": true
+  },
+  "web": {
+    "script": "web/index.js",
+    "style": "web/index.css",
+    "replaces": [
+      "/runs/"
+    ],
+    "shared": [
+      "@workspace/studio-web/api",
+      "@workspace/studio-web/assets/badges",
+      "@workspace/studio-web/runs/progress",
+      "@workspace/studio-web/ui"
+    ]
   }
 }

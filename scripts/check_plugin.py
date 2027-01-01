@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
-PARTS = ("plugin.json", "muse", "muse_studio")
+PARTS = ("plugin.json", "muse", "muse_studio", "web")
 
 CHECK = """
 import os

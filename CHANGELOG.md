@@ -1,9 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - The Blender Lab MCP server as a download, with the `blender-mcp` command and the script that starts
   Blender for it. The app decides who gets its tools.
+- UniRig, a second auto-rig on NVIDIA cards: `provider.rig=unirig`, with SkinTokens' bone names. It has
+  never run on an NVIDIA card. Part of its code is GPL-3.0, so its licence is conditional.
+- The `agent.run` node and the studio's roles can name skills to read first.
+
+## 0.2.0
+
+- The Runs page is the plugin's. It needs an app that shares `studio-web`'s modules (Apollo).
 
 ## 0.1.0
 
