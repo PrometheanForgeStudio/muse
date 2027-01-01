@@ -3,7 +3,7 @@
 What Promethean Forge's creative apps share: media and 3D models and a production studio.
 
 **Status:** moved from [Apollo](https://github.com/PrometheanForgeStudio/apollo) (its history stays
-there). The studio's web pages have not moved yet.
+there). The studio's web pages are moving in, from `src/`.
 
 ## A plugin
 
@@ -15,6 +15,14 @@ starts. It needs [hephaestus](https://github.com/PrometheanForgeStudio/hephaestu
 | --- | --- |
 | `muse/` | media and 3D models, nodes and pipelines |
 | `muse_studio/` | the production studio's server side, which the app configures with `host.configure` |
+
+## Web code
+
+After changing `src/`, build from Apollo's checkout and commit `web/`:
+
+```bash
+pnpm build-plugin <this folder>
+```
 
 ## Checks
 

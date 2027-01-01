@@ -1,0 +1,50 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer utilities {
+  .block:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    display: block;
+  }
+  .flex:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    display: flex;
+  }
+  .grid:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    display: grid;
+  }
+  .w-full:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    width: 100%;
+  }
+  .max-w-0:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    max-width: 0px;
+  }
+  .flex-col:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    flex-direction: column;
+  }
+  .gap-1:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    gap: var(--spacing, 0.25rem);
+  }
+  .gap-4:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    gap: calc(var(--spacing, 0.25rem) * 4);
+  }
+  .self-start:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    align-self: flex-start;
+  }
+  .truncate:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .font-mono:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    font-family: var(--font-geist-mono);
+  }
+  .text-xs:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    font-size: var(--text-xs, 0.75rem);
+    line-height: var(--tw-leading, var(--text-xs--line-height, calc(1 / 0.75)));
+  }
+  .text-muted-foreground:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    color: var(--muted-foreground);
+  }
+  @media (hover: hover) {
+    .hover\:underline:hover:where([data-plugin="muse"], [data-plugin="muse"] *) {
+      text-decoration-line: underline;
+    }
+  }
+}
