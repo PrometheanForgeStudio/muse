@@ -2,7 +2,7 @@
  * what they are drawn with, and has the translations they use. */
 import Link from "next/link"
 import { register } from "@workspace/plugin-sdk"
-import { PlusIcon } from "lucide-react"
+import { ListChecksIcon, PlusIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@workspace/ui/components/button"
@@ -86,5 +86,83 @@ function RunsPage() {
 }
 
 register("muse", (plugin) => {
+  plugin.translations(
+    // The menu entry and the page header.
+    {
+      "en": {
+        "Runs": "Runs"
+      },
+      "cs": {
+        "Runs": "Spuštění"
+      },
+      "de": {
+        "Runs": "Läufe"
+      },
+      "es": {
+        "Runs": "Ejecuciones"
+      },
+      "fr": {
+        "Runs": "Exécutions"
+      },
+      "hi": {
+        "Runs": "रन"
+      },
+      "id": {
+        "Runs": "Jalankan"
+      },
+      "it": {
+        "Runs": "Esecuzioni"
+      },
+      "ja": {
+        "Runs": "実行"
+      },
+      "ko": {
+        "Runs": "실행"
+      },
+      "nl": {
+        "Runs": "Uitvoeringen"
+      },
+      "pl": {
+        "Runs": "Uruchomienia"
+      },
+      "pt-BR": {
+        "Runs": "Execuções"
+      },
+      "pt-PT": {
+        "Runs": "Execuções"
+      },
+      "ro": {
+        "Runs": "Rulări"
+      },
+      "ru": {
+        "Runs": "Запуски"
+      },
+      "sv": {
+        "Runs": "Körningar"
+      },
+      "tr": {
+        "Runs": "Çalıştırmalar"
+      },
+      "uk": {
+        "Runs": "Запуски"
+      },
+      "vi": {
+        "Runs": "Chạy"
+      },
+      "zh-CN": {
+        "Runs": "运行"
+      },
+      "zh-TW": {
+        "Runs": "執行"
+      }
+    }
+  )
   plugin.replace("/runs/", RunsPage)
+  plugin.menu({
+    path: "/runs/",
+    title: "Runs",
+    icon: ListChecksIcon,
+    area: "activity",
+    adminOnly: true,
+  })
 })

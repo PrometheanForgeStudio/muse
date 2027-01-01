@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- The plugin adds the Runs entry to the sidebar's Activity group. It needs an app whose plugin
+  menu entries take an `area`.
+
 ## 0.3.0
 
 - The Blender Lab MCP server as a download, with the `blender-mcp` command and the script that starts
