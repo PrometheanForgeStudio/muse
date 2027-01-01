@@ -1,7 +1,7 @@
 {
   "name": "muse",
   "title": "Muse",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "What creative apps share: media and 3D models, and a production studio.",
   "licence": "Apache-2.0",
   "requires": [
