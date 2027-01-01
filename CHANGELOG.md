@@ -1,5 +1,5 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
-- Repository created.
+- Media and 3D models, pipelines and the production studio, moved from Apollo, as a plugin.

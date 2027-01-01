@@ -1,0 +1,21 @@
+{
+  "name": "muse",
+  "title": "Muse",
+  "version": "0.1.0",
+  "description": "What creative apps share: media and 3D models, and a production studio.",
+  "licence": "Apache-2.0",
+  "requires": [
+    {
+      "name": "hephaestus",
+      "version": "0.1.0",
+      "address": "https://github.com/PrometheanForgeStudio/hephaestus"
+    }
+  ],
+  "server": {
+    "package": "muse_studio",
+    "imports": [
+      "muse"
+    ],
+    "startup": true
+  }
+}
