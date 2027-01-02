@@ -30,6 +30,7 @@ _MODULES = (
     "mesh.preview",
     "check.prop",
     "image.pixelize",
+    "image.pixel_script",
     "image.part",
     "image.place_parts",
     "image.sprites",
