@@ -1,9 +1,15 @@
 # Changelog
 
-## 0.7.0
+## 0.8.0
 
 - The Quick tasks and Models & tools pages, their code and their sidebar entries are the plugin's.
   It needs an app that shares `studio-web/upload` and `flow-editor`'s workflow model.
+
+## 0.7.0
+
+- The code is in `server/` and `web/`, as the plugin standard has it. It needs an app whose loader looks in
+  `server/`.
+- `muse_studio` is renamed `muse_server`: an app changes its imports.
 
 ## 0.6.0
 

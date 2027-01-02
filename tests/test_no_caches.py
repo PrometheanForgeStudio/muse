@@ -5,7 +5,7 @@ import re
 import unittest
 from pathlib import Path
 
-PACKAGE = Path(__file__).resolve().parents[1] / "muse"
+PACKAGE = Path(__file__).resolve().parents[1] / "server" / "muse"
 
 
 class NoCaches(unittest.TestCase):

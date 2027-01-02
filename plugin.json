@@ -1,7 +1,7 @@
 {
   "name": "muse",
   "title": "Muse",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "What creative apps share: media and 3D models, and a production studio.",
   "licence": "Apache-2.0",
   "requires": [
@@ -12,15 +12,15 @@
     }
   ],
   "server": {
-    "package": "muse_studio",
+    "package": "muse_server",
     "imports": [
       "muse"
     ],
     "startup": true
   },
   "web": {
-    "script": "web/index.js",
-    "style": "web/index.css",
+    "script": "web/dist/index.js",
+    "style": "web/dist/index.css",
     "replaces": [
       "/files/",
       "/reviews/",
