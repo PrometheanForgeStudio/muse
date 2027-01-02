@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: PrometheanForgeStudio/prometheus-shadcn
-          ref: 6125afe1595b1d6a2e13746e0edd4510e9801f42
+          ref: 09aba2b89304f58b54f0c44610f5bb39b1ee5992
           path: app
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
