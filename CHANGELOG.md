@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A workflow, "Pixel art drawn and checked by an agent": the agent is shown its drawing, enlarged, and
+  corrects its script before the picture is drawn again. It needs a model that reads pictures.
+
 ## 0.7.0
 
 - The code is in `server/` and `web/`, as the plugin standard has it. It needs an app whose loader looks in
