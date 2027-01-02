@@ -2,7 +2,7 @@
 
 ## Real-ESRGAN network
 
-`muse/models/realesrgan/upscale.py` defines the Real-ESRGAN x4plus network
+`server/muse/models/realesrgan/upscale.py` defines the Real-ESRGAN x4plus network
 (https://github.com/xinntao/Real-ESRGAN):
 
 ```
@@ -42,35 +42,35 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 Parts of Muse are adapted from image-to-3dlab, commit `019edc4`, under the Apache License,
 Version 2.0 (the same text as this repository's `LICENSE`):
 
-- `muse/models/pixal3d/install.py`: the step-count patch for pixal3d.cpp.
-- `muse/models/pixal3d/provider.py`: the guidance value, step default and front turn.
-- `muse/blender_scripts/split_props.py`: grouping loose parts into props, and their order.
-- `muse/blender_scripts/upright.py`: `square_up`.
-- `muse/models/pixel_match/`: `photo_paint.py`, `view_align.py` and
+- `server/muse/models/pixal3d/install.py`: the step-count patch for pixal3d.cpp.
+- `server/muse/models/pixal3d/provider.py`: the guidance value, step default and front turn.
+- `server/muse/blender_scripts/split_props.py`: grouping loose parts into props, and their order.
+- `server/muse/blender_scripts/upright.py`: `square_up`.
+- `server/muse/models/pixel_match/`: `photo_paint.py`, `view_align.py` and
   `side_paint.py` (imports changed).
-- `muse/models/views.py` and `muse/models/flux/back_view_provider.py`: view framing,
+- `server/muse/models/views.py` and `server/muse/models/flux/back_view_provider.py`: view framing,
   cameras, grey backdrop and back-view wording.
-- `muse/models/spot_fix/spot_fix.py`: `spot_fix.py`, with `weld` and
+- `server/muse/models/spot_fix/spot_fix.py`: `spot_fix.py`, with `weld` and
   `vertex_normals` from `surface_calm.py` (changes listed in the file).
-- `muse/models/pixal3d/shape_patch.py`: the shape save and reuse patch for pixal3d.cpp.
-- `muse/models/realesrgan/`: `hero.py` (unchanged but for a note) and
+- `server/muse/models/pixal3d/shape_patch.py`: the shape save and reuse patch for pixal3d.cpp.
+- `server/muse/models/realesrgan/`: `hero.py` (unchanged but for a note) and
   `upscale.py` (the Real-ESRGAN network, BSD-3-Clause weights not shipped); `run.py` follows
   `scripts/hero_route.py`.
-- `muse/models/hunyuan/shape.py` and `muse/models/hunyuan/provider.py`: the settings
+- `server/muse/models/hunyuan/shape.py` and `server/muse/models/hunyuan/provider.py`: the settings
   and two-step run of `scripts/hunyuan_mlx_xiong_generate.py`. The port itself (`hunyuan_mlx/`, MIT)
   is not in this repository; `models/hunyuan/install.py` fetches it at that commit.
-- `muse/models/gltfpack/install.py`: the release pins of `scripts/bootstrap_gltfpack.py`.
-- `muse/models/flux/install.py` and `muse/models/flux/klein.py`: the release and weight pins, and the
+- `server/muse/models/gltfpack/install.py`: the release pins of `scripts/bootstrap_gltfpack.py`.
+- `server/muse/models/flux/install.py` and `server/muse/models/flux/klein.py`: the release and weight pins, and the
   `sd-cli` arguments, of `bootstrap_qwen_image.py`, `bootstrap_flux_image.py` and `viewer/image_api.py`.
-- `muse/models/sf3d/install.py`, `generate.py` and `provider.py` beside it:
+- `server/muse/models/sf3d/install.py`, `generate.py` and `provider.py` beside it:
   `patch_sf3d_mps_queue.py`, `bootstrap_sf3d.py` and `sf3d_backend.py`.
-- `muse/blender_helpers/`: the Blender helper scripts and the modules they import,
+- `server/muse/blender_helpers/`: the Blender helper scripts and the modules they import,
   unchanged, with its LICENSE and NOTICE beside them.
-- `muse/models/hunyuan/install_linux.py`, `models/hunyuan/cuda.txt` and
+- `server/muse/models/hunyuan/install_linux.py`, `models/hunyuan/cuda.txt` and
   `models/hunyuan/generate_official.py`: `bootstrap_hunyuan_cuda.py`, `bootstrap_hunyuan_rocm.py`,
   `patch_hunyuan_rocm.py`, `hunyuan_cuda_generate.py`, `host.py`; `models/sf3d/install.py` also
   `patch_sf3d_linux.py` and `bootstrap_sf3d_rocm.py`.
-- `muse/models/qwen_image/provider.py`: the settings of `viewer/image_api.py`.
+- `server/muse/models/qwen_image/provider.py`: the settings of `viewer/image_api.py`.
 
 Its NOTICE file:
 
@@ -103,5 +103,5 @@ Full credits: docs/info_and_credits.md
 
 ## blender-kiln
 
-`muse/kiln/` is vendored from blender-kiln (MIT), and `muse_studio/phone.py` is ported from it.
-See `muse/kiln/LICENSE` and `muse/kiln/NOTICE`.
+`server/muse/kiln/` is vendored from blender-kiln (MIT), and `server/muse_server/phone.py` is ported from it.
+See `server/muse/kiln/LICENSE` and `server/muse/kiln/NOTICE`.
