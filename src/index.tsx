@@ -4,6 +4,8 @@ import Link from "next/link"
 import { register } from "@workspace/plugin-sdk"
 import {
   ClipboardCheckIcon,
+  CpuIcon,
+  FlaskConicalIcon,
   FolderTreeIcon,
   ListChecksIcon,
   PlusIcon,
@@ -31,6 +33,9 @@ import { currentLocale } from "@workspace/i18n"
 import { runHref, useStudio } from "@workspace/studio-web/api"
 import type { Run } from "@workspace/studio-web/types/runs"
 import { parseServerTime } from "@workspace/app-shell/lib/time"
+
+import QuickTasksPage from "./quick-tasks/page"
+import ToolsPage from "./tools/page"
 
 function RunsPage() {
   const { t } = useTranslation("studio")
@@ -112,117 +117,170 @@ register("muse", (plugin) => {
     // The menu entry and the page header.
     {
       "en": {
+        "Quick tasks": "Quick tasks",
+        "Models & tools": "Models & tools",
         "Files": "Files",
         "Reviews": "Reviews",
         "Runs": "Runs"
       },
       "cs": {
+        "Quick tasks": "Rychlé úlohy",
+        "Models & tools": "Modely a nástroje",
         "Files": "Soubory",
         "Reviews": "Recenze",
         "Runs": "Spuštění"
       },
       "de": {
+        "Quick tasks": "Schnellaufgaben",
+        "Models & tools": "Modelle & Werkzeuge",
         "Files": "Dateien",
         "Reviews": "Reviews",
         "Runs": "Läufe"
       },
       "es": {
+        "Quick tasks": "Tareas rápidas",
+        "Models & tools": "Modelos y herramientas",
         "Files": "Archivos",
         "Reviews": "Revisiones",
         "Runs": "Ejecuciones"
       },
       "fr": {
+        "Quick tasks": "Tâches rapides",
+        "Models & tools": "Modèles et outils",
         "Files": "Fichiers",
         "Reviews": "Relectures",
         "Runs": "Exécutions"
       },
       "hi": {
+        "Quick tasks": "त्वरित कार्य",
+        "Models & tools": "मॉडल और टूल",
         "Files": "फाइलें",
         "Reviews": "रिव्यू",
         "Runs": "रन"
       },
       "id": {
+        "Quick tasks": "Tugas cepat",
+        "Models & tools": "Model dan Alat",
         "Files": "Berkas",
         "Reviews": "Tinjauan",
         "Runs": "Jalankan"
       },
       "it": {
+        "Quick tasks": "Attività rapide",
+        "Models & tools": "Modelli e strumenti",
         "Files": "File",
         "Reviews": "Recensioni",
         "Runs": "Esecuzioni"
       },
       "ja": {
+        "Quick tasks": "クイックタスク",
+        "Models & tools": "モデルとツール",
         "Files": "ファイル",
         "Reviews": "レビュー",
         "Runs": "実行"
       },
       "ko": {
+        "Quick tasks": "빠른 작업",
+        "Models & tools": "모델 및 도구",
         "Files": "파일",
         "Reviews": "리뷰",
         "Runs": "실행"
       },
       "nl": {
+        "Quick tasks": "Snelle taken",
+        "Models & tools": "Modellen en gereedschappen",
         "Files": "Bestanden",
         "Reviews": "Beoordelingen",
         "Runs": "Uitvoeringen"
       },
       "pl": {
+        "Quick tasks": "Szybkie zadania",
+        "Models & tools": "Modele i narzędzia",
         "Files": "Pliki",
         "Reviews": "Recenzje",
         "Runs": "Uruchomienia"
       },
       "pt-BR": {
+        "Quick tasks": "Tarefas rápidas",
+        "Models & tools": "Modelos e ferramentas",
         "Files": "Arquivos",
         "Reviews": "Avaliações",
         "Runs": "Execuções"
       },
       "pt-PT": {
+        "Quick tasks": "Tarefas rápidas",
+        "Models & tools": "Modelos e ferramentas",
         "Files": "Ficheiros",
         "Reviews": "Revisões",
         "Runs": "Execuções"
       },
       "ro": {
+        "Quick tasks": "Sarcini rapide",
+        "Models & tools": "Modele și unelte",
         "Files": "Fișiere",
         "Reviews": "Recenzii",
         "Runs": "Rulări"
       },
       "ru": {
+        "Quick tasks": "Быстрые задачи",
+        "Models & tools": "Модели и инструменты",
         "Files": "Файлы",
         "Reviews": "Рецензии",
         "Runs": "Запуски"
       },
       "sv": {
+        "Quick tasks": "Snabbuppgifter",
+        "Models & tools": "Modeller och verktyg",
         "Files": "Filer",
         "Reviews": "Granskningar",
         "Runs": "Körningar"
       },
       "tr": {
+        "Quick tasks": "Hızlı görevler",
+        "Models & tools": "Modeller ve Araçlar",
         "Files": "Dosyalar",
         "Reviews": "İncelemeler",
         "Runs": "Çalıştırmalar"
       },
       "uk": {
+        "Quick tasks": "Швидкі завдання",
+        "Models & tools": "Моделі та інструменти",
         "Files": "Файли",
         "Reviews": "Рецензії",
         "Runs": "Запуски"
       },
       "vi": {
+        "Quick tasks": "Tác vụ nhanh",
+        "Models & tools": "Mô hình và công cụ",
         "Files": "Tập tin",
         "Reviews": "Xem xét",
         "Runs": "Chạy"
       },
       "zh-CN": {
+        "Quick tasks": "快捷任务",
+        "Models & tools": "模型和工具",
         "Files": "文件",
         "Reviews": "评审",
         "Runs": "运行"
       },
       "zh-TW": {
+        "Quick tasks": "快速任務",
+        "Models & tools": "模型與工具",
         "Files": "檔案",
         "Reviews": "評審",
         "Runs": "執行"
       }
     }
   )
+  // Entries join their group in this order.
+  plugin.replace("/quick-tasks/", QuickTasksPage)
+  plugin.menu({
+    path: "/quick-tasks/",
+    title: "Quick tasks",
+    icon: FlaskConicalIcon,
+    area: "assets",
+    adminOnly: true,
+  })
   plugin.replace("/files/", Files)
   plugin.menu({
     path: "/files/",
@@ -237,6 +295,14 @@ register("muse", (plugin) => {
     title: "Reviews",
     icon: ClipboardCheckIcon,
     area: "activity",
+    adminOnly: true,
+  })
+  plugin.replace("/tools/", ToolsPage)
+  plugin.menu({
+    path: "/tools/",
+    title: "Models & tools",
+    icon: CpuIcon,
+    area: "tools",
     adminOnly: true,
   })
   plugin.replace("/runs/", RunsPage)

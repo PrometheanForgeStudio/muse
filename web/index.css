@@ -1,5 +1,15 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer utilities {
+  .relative:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    position: relative;
+  }
+  .mx-auto:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    margin-inline: auto;
+  }
+  .mt-1:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    margin-top: var(--spacing, 0.25rem);
+  }
   .block:where([data-plugin="muse"], [data-plugin="muse"] *) {
     display: block;
   }
@@ -9,17 +19,60 @@
   .grid:where([data-plugin="muse"], [data-plugin="muse"] *) {
     display: grid;
   }
+  .size-4:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    width: calc(var(--spacing, 0.25rem) * 4);
+    height: calc(var(--spacing, 0.25rem) * 4);
+  }
+  .h-\[75vh\]:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    height: 75vh;
+  }
+  .w-24:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    width: calc(var(--spacing, 0.25rem) * 24);
+  }
   .w-full:where([data-plugin="muse"], [data-plugin="muse"] *) {
     width: 100%;
   }
   .max-w-0:where([data-plugin="muse"], [data-plugin="muse"] *) {
     max-width: 0px;
   }
+  .max-w-md:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    max-width: var(--container-md, 28rem);
+  }
+  .max-w-xl:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    max-width: var(--container-xl, 36rem);
+  }
+  .cursor-pointer:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    cursor: pointer;
+  }
+  .list-disc:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    list-style-type: disc;
+  }
   .flex-col:where([data-plugin="muse"], [data-plugin="muse"] *) {
     flex-direction: column;
   }
+  .flex-wrap:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    flex-wrap: wrap;
+  }
+  .content-start:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    align-content: flex-start;
+  }
+  .items-center:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    align-items: center;
+  }
+  .justify-end:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    justify-content: flex-end;
+  }
   .gap-1:where([data-plugin="muse"], [data-plugin="muse"] *) {
     gap: var(--spacing, 0.25rem);
+  }
+  .gap-1\.5:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    gap: calc(var(--spacing, 0.25rem) * 1.5);
+  }
+  .gap-2:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    gap: calc(var(--spacing, 0.25rem) * 2);
+  }
+  .gap-3:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    gap: calc(var(--spacing, 0.25rem) * 3);
   }
   .gap-4:where([data-plugin="muse"], [data-plugin="muse"] *) {
     gap: calc(var(--spacing, 0.25rem) * 4);
@@ -27,24 +80,139 @@
   .self-start:where([data-plugin="muse"], [data-plugin="muse"] *) {
     align-self: flex-start;
   }
+  .justify-self-start:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    justify-self: flex-start;
+  }
   .truncate:where([data-plugin="muse"], [data-plugin="muse"] *) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .rounded-lg:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    border-radius: var(--radius);
+  }
+  .border:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .pt-2:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    padding-top: calc(var(--spacing, 0.25rem) * 2);
+  }
+  .pl-4:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    padding-left: calc(var(--spacing, 0.25rem) * 4);
+  }
+  .text-left:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    text-align: left;
+  }
   .font-mono:where([data-plugin="muse"], [data-plugin="muse"] *) {
     font-family: var(--font-geist-mono);
+  }
+  .text-sm:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    font-size: var(--text-sm, 0.875rem);
+    line-height: var(--tw-leading, var(--text-sm--line-height, calc(1.25 / 0.875)));
   }
   .text-xs:where([data-plugin="muse"], [data-plugin="muse"] *) {
     font-size: var(--text-xs, 0.75rem);
     line-height: var(--tw-leading, var(--text-xs--line-height, calc(1 / 0.75)));
   }
+  .font-medium:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    --tw-font-weight: var(--font-weight-medium, 500);
+    font-weight: var(--font-weight-medium, 500);
+  }
+  .font-normal:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    --tw-font-weight: var(--font-weight-normal, 400);
+    font-weight: var(--font-weight-normal, 400);
+  }
+  .font-semibold:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    --tw-font-weight: var(--font-weight-semibold, 600);
+    font-weight: var(--font-weight-semibold, 600);
+  }
+  .break-words:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    overflow-wrap: break-word;
+  }
+  .text-amber-600:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    color: var(--color-amber-600, oklch(66.6% 0.179 58.318));
+  }
   .text-muted-foreground:where([data-plugin="muse"], [data-plugin="muse"] *) {
     color: var(--muted-foreground);
+  }
+  .uppercase:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    text-transform: uppercase;
+  }
+  .underline:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    text-decoration-line: underline;
+  }
+  .underline-offset-4:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    text-underline-offset: 4px;
+  }
+  .outline:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .running:where([data-plugin="muse"], [data-plugin="muse"] *) {
+    animation-play-state: running;
+  }
+  .after\:absolute:where([data-plugin="muse"], [data-plugin="muse"] *)::after {
+    content: var(--tw-content);
+    position: absolute;
+  }
+  .after\:inset-0:where([data-plugin="muse"], [data-plugin="muse"] *)::after {
+    content: var(--tw-content);
+    inset: 0px;
   }
   @media (hover: hover) {
     .hover\:underline:hover:where([data-plugin="muse"], [data-plugin="muse"] *) {
       text-decoration-line: underline;
+    }
+  }
+  @media (width >= 40rem) {
+    .sm\:grid-cols-2:where([data-plugin="muse"], [data-plugin="muse"] *) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2:where([data-plugin="muse"], [data-plugin="muse"] *) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 80rem) {
+    .xl\:grid-cols-3:where([data-plugin="muse"], [data-plugin="muse"] *) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .xl\:grid-cols-\[minmax\(0\,1fr\)_360px\]:where([data-plugin="muse"], [data-plugin="muse"] *) {
+      grid-template-columns: minmax(0,1fr) 360px;
+    }
+  }
+  .dark\:text-amber-300:is(.dark *):where([data-plugin="muse"], [data-plugin="muse"] *) {
+    color: var(--color-amber-300, oklch(87.9% 0.169 91.605));
+  }
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *:where([data-plugin="muse"], [data-plugin="muse"] *), :where([data-plugin="muse"], [data-plugin="muse"] *)::before, :where([data-plugin="muse"], [data-plugin="muse"] *)::after, :where([data-plugin="muse"], [data-plugin="muse"] *)::backdrop {
+      --tw-border-style: solid;
+      --tw-font-weight: initial;
+      --tw-outline-style: solid;
+      --tw-content: "";
     }
   }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- The Quick tasks and Models & tools pages, their code and their sidebar entries are the plugin's.
+  It needs an app that shares `studio-web/upload` and `flow-editor`'s workflow model.
+
 ## 0.6.0
 
 - pixel-engine (2080online/pixel-engine, GPL-2.0-only) as a download, pinned by checksum. No build for Intel Macs. The app decides who gets its MCP tools.
