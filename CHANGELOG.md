@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Fixed: a Blender script left Python caches in the installed plugin, and the app then took it for
+  changed: its pages and menu entries went away, and it would not load at the next start.
+- The Files and Reviews pages and their sidebar entries are the plugin's. It needs an app that shares
+  their modules and tells them, with `studio-web/page-options`, which folders to show and what a
+  download's approval shows.
+
 ## 0.4.0
 
 - The plugin adds the Runs entry to the sidebar's Activity group. It needs an app whose plugin

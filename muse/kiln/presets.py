@@ -158,6 +158,7 @@ def blender_animate(args) -> int:  # pragma: no cover - needs bpy
     import numpy as np
     from mathutils import Matrix
 
+    sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
     sys.path.insert(0, str(HERE))
     import retarget as R
 

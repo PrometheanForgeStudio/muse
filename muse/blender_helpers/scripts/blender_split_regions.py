@@ -30,6 +30,7 @@ import argparse
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blender_joint_markers import send
 from blender_scene import isolated_scene_prelude, restore_previous_scene

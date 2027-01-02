@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.blender_split_props import best_tilt, tilt_matrix
 

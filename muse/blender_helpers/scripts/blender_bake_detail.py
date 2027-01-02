@@ -50,6 +50,7 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from blender_bake_normals import axis_size_ratios, resolve_tangent_sign
