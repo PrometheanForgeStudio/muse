@@ -13,6 +13,7 @@ decimation would break skin weights, so only the report and export happen.
 import os
 import sys
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, os.path.dirname(__file__))
 
 import bmesh  # noqa: E402

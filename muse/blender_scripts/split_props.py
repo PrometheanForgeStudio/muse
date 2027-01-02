@@ -13,6 +13,7 @@ from __future__ import annotations
 import os
 import sys
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, os.path.dirname(__file__))
 
 MIN_SHARE = 0.01  # loose parts holding less of the faces than this are crumbs

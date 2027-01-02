@@ -5,6 +5,11 @@
 - pixel-engine (2080online/pixel-engine, GPL-2.0-only) as a download, pinned by checksum. No build for Intel Macs. The app decides who gets its MCP tools.
 - A `image.pixel_script` workflow node that draws pixel art from a script, typed or wired from an
   agent, and two workflows that use it. A script reads and writes only its own stage folder.
+- Fixed: a Blender script left Python caches in the installed plugin, and the app then took it for
+  changed: its pages and menu entries went away, and it would not load at the next start.
+- The Files and Reviews pages and their sidebar entries are the plugin's. It needs an app that shares
+  their modules and tells them, with `studio-web/page-options`, which folders to show and what a
+  download's approval shows.
 
 ## 0.4.0
 

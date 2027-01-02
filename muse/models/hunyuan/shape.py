@@ -20,6 +20,7 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--faces", type=int, default=300_000)
     args = ap.parse_args()
+    sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
     sys.path.insert(0, str(args.code))
 
     import fast_simplification

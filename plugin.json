@@ -22,11 +22,16 @@
     "script": "web/index.js",
     "style": "web/index.css",
     "replaces": [
+      "/files/",
+      "/reviews/",
       "/runs/"
     ],
     "shared": [
       "@workspace/studio-web/api",
       "@workspace/studio-web/assets/badges",
+      "@workspace/studio-web/files/files-page",
+      "@workspace/studio-web/page-options",
+      "@workspace/studio-web/reviews/reviews",
       "@workspace/studio-web/runs/progress",
       "@workspace/studio-web/ui"
     ]
