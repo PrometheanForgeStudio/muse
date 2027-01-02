@@ -41,6 +41,43 @@ _PICTURE = {"image": ("picture.png", "path")}
 _MODEL = {"path": ("model.glb", "path")}
 _VERSION = {"change_version": ("v0001", "version")}
 
+
+# What a script has to work with, said to the agent that writes one: it has not seen pixel-engine.
+PIXEL_BRIEF = """Write one JavaScript script that draws the asked pixel art with pixel-engine, and reply with only
+that script in a ```js block. It runs as the body of an async function, under 60 seconds.
+- const sprite = command.NewFile({width, height}); const image = app.activeImage;
+- const colour = app.pixelColor.rgba(r, g, b, a); image.putPixel(x, y, colour);
+- tools.stroke({points: [[x, y], [x, y]], color: colour}); tool: 'contour' fills the shape.
+- command.NewLayer({name}); command.NewFrame();
+- Finish with sprite.saveAs(OUT, true), and sprite.saveAs(SPRITE) to keep the layers.
+- OUT, SPRITE and INPUT are already defined. INPUT is the picture to start from, or null.
+Use a small canvas, a limited palette and clean alpha."""
+
+EXAMPLE_SCRIPT = """const ink = app.pixelColor.rgba(20, 24, 36, 255), red = app.pixelColor.rgba(190, 60, 70, 255);
+const rows = ['.kkk.', 'krrrk', 'krrrk', '.kkk.'];
+const sprite = command.NewFile({width: rows[0].length, height: rows.length});
+rows.forEach((row, y) => [...row].forEach((c, x) => {
+  if (c !== '.') app.activeImage.putPixel(x, y, c === 'k' ? ink : red);
+}));
+sprite.saveAs(OUT, true);
+"""
+
+PIXEL_SCRIPT = {
+    "inputs": {"script": {"title": "Script", "default": EXAMPLE_SCRIPT}},
+    "nodes": [{"id": "draw", "type": "image.pixel_script", "params": {"script": {"input": "script"}}}],
+    "edges": [],
+}
+
+PIXEL_AGENT = {
+    "inputs": {"asked": {"title": "What to draw"}},
+    "nodes": [
+        {"id": "writer", "type": "agent.run",
+         "params": {"prompt": {"input": "asked"}, "instructions": PIXEL_BRIEF}},
+        {"id": "draw", "type": "image.pixel_script"},
+    ],
+    "edges": [{"source": "writer", "sourcePort": "text", "target": "draw", "targetPort": "code"}],
+}
+
 TEMPLATES = {t.id: t for t in (
     Template("prop-3d", "prop-3d", "prop", "Prop from a built-in shape",
              "Make a simple shape in Blender, clean it up, check it and package it."),
@@ -89,6 +126,11 @@ TEMPLATES = {t.id: t for t in (
              "Draw a picture and turn it into pixel art.", {"style": "pixel"}, _PROMPT),
     Template("sprite-2d-picture", "sprite-2d", "sprite", "Sprite from a picture",
              "Cut out your picture's background and pack it.", {"source": "import"}, _PICTURE),
+    Template("pixel-art-agent", "", "sprite", "Pixel art drawn by an agent",
+             "An agent writes a drawing script and pixel-engine draws it. Needs pixel-engine and an agent.",
+             graph=PIXEL_AGENT),
+    Template("pixel-art-script", "", "sprite", "Pixel art from a script",
+             "pixel-engine draws your script. Needs pixel-engine.", graph=PIXEL_SCRIPT),
     Template("tileset-2d", "tileset-2d", "sprite", "Tileset from a list",
              "Draw square tiles for a 2D map and make a Godot TileSet.", asked=_PROMPT),
     Template("tileset-2d-sheet", "tileset-2d", "sprite", "Tileset from a sheet",

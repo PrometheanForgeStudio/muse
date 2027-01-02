@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- pixel-engine (2080online/pixel-engine, GPL-2.0-only) as a download, pinned by checksum. No build for Intel Macs. The app decides who gets its MCP tools.
+- A `image.pixel_script` workflow node that draws pixel art from a script, typed or wired from an
+  agent, and two workflows that use it. A script reads and writes only its own stage folder.
+
 ## 0.4.0
 
 - The plugin adds the Runs entry to the sidebar's Activity group. It needs an app whose plugin
