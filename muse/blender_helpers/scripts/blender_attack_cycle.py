@@ -19,6 +19,7 @@ import json
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from attack_pose import sample
 from blender_joint_markers import send

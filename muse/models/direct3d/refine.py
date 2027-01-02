@@ -31,6 +31,7 @@ def main() -> None:
     ap.add_argument("--texture", help="the colour picture to paint from; without it, geometry only")
     args = ap.parse_args()
 
+    sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
     sys.path.insert(0, args.code)
     from PIL import Image
     from direct3d.pipeline import RESOLUTIONS, Direct3DV3Pipeline

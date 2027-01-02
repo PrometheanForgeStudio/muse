@@ -364,6 +364,7 @@ def main() -> int:
 
     args = parse_args(list(sys.argv))
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from image_to_3dlab.glb_turn import glb_faces_front
     front = glb_faces_front(args.source.read_bytes())

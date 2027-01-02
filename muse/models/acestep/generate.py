@@ -17,6 +17,7 @@ def _refuse(*args, **kwargs):
 
 def main() -> None:
     root, request, out = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")), Path(sys.argv[3])
+    sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
     sys.path.insert(0, str(root))
     from acestep import model_downloader
 

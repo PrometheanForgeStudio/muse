@@ -30,6 +30,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.visibility_cull import (
     color_to_index,

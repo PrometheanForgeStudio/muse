@@ -7,6 +7,7 @@ The views folder holds the engine's transforms.json and the picture it names.
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import photo_paint as pp  # noqa: E402

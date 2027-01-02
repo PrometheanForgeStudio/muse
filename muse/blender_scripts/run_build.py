@@ -14,6 +14,7 @@ import bmesh
 import bpy
 import mathutils
 
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, str(Path(__file__).parent))
 import common  # noqa: E402
 

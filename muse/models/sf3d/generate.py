@@ -17,6 +17,7 @@ ap.add_argument("--model", required=True)
 ap.add_argument("--texture", type=int, default=1024)
 ap.add_argument("--seed", type=int, default=0)
 a = ap.parse_args()
+sys.dont_write_bytecode = True  # a cache in an installed plugin would turn it off
 sys.path.insert(0, a.code)
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
 
