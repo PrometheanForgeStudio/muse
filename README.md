@@ -3,7 +3,7 @@
 What Promethean Forge's creative apps share: media and 3D models and a production studio.
 
 **Status:** moved from [Apollo](https://github.com/PrometheanForgeStudio/apollo) (its history stays
-there). The studio's web pages are moving in, from `src/`.
+there). The studio's web pages are moving in, from `web/src/`.
 
 ## A plugin
 
@@ -13,12 +13,12 @@ starts. It needs [hephaestus](https://github.com/PrometheanForgeStudio/hephaestu
 
 | Folder | What it is |
 | --- | --- |
-| `muse/` | media and 3D models, nodes and pipelines |
-| `muse_studio/` | the production studio's server side, which the app configures with `host.configure` |
+| `server/muse/` | media and 3D models, nodes and pipelines |
+| `server/muse_server/` | the production studio's server side, which the app configures with `host.configure` |
 
 ## Web code
 
-After changing `src/`, build from Apollo's checkout and commit `web/`:
+After changing `web/src/`, build from Apollo's checkout and commit `web/dist/`:
 
 ```bash
 pnpm build-plugin <this folder>
@@ -28,7 +28,8 @@ pnpm build-plugin <this folder>
 
 ```bash
 python3 -m unittest discover -s tests -t .                        # hephaestus beside this folder
-python3 scripts/check_plugin.py <app server> <hephaestus folder>  # it loads as a plugin
+# in the template's apps/server: it follows the standard and loads
+uv run prometheus check-plugin <this folder> --with <hephaestus folder>
 ```
 
 ## What belongs here

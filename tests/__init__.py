@@ -9,7 +9,8 @@ from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
 _ENGINE = os.environ.get("HEPHAESTUS") or str(_HERE.parents[1] / "hephaestus")
-sys.path[:0] = [str(_HERE.parent), _ENGINE, str(_HERE)]
+# An engine from before it kept its code in server/ has it at its root.
+sys.path[:0] = [str(_HERE.parent / "server"), str(Path(_ENGINE) / "server"), _ENGINE, str(_HERE)]
 
 from hephaestus import profile  # noqa: E402
 
