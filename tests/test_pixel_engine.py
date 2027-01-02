@@ -80,9 +80,15 @@ class Step(unittest.TestCase):
 
 class Templates(unittest.TestCase):
     def test_both_workflows_compile(self):
-        for name in ("pixel-art-script", "pixel-art-agent"):
+        for name in ("pixel-art-script", "pixel-art-agent", "pixel-art-checked"):
             with self.subTest(name):
                 workflow_library.build(name)
+
+    def test_the_reviewer_sees_the_enlarged_drawing_and_its_script(self):
+        graph = workflow_library.build("pixel-art-checked")
+        wires = {(e["source"], e["target"], e["targetPort"]) for e in graph["edges"]}
+        self.assertLessEqual({("draw", "larger", "image"), ("larger", "reviewer", "context_1"),
+                              ("writer", "reviewer", "context_2"), ("reviewer", "final", "code")}, wires)
 
 
 if __name__ == "__main__":

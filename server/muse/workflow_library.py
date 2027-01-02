@@ -78,6 +78,36 @@ PIXEL_AGENT = {
     "edges": [{"source": "writer", "sourcePort": "text", "target": "draw", "targetPort": "code"}],
 }
 
+# The second look: the agent is given its drawing, enlarged so that single pixels can be told apart,
+# and the script that made it.
+PIXEL_REVIEW = """You are checking pixel art. The first attachment is the drawing, enlarged 12 times; the
+second is the script that drew it. Look at the picture, not at what the script meant to draw. Find
+what is wrong: gaps or breaks in the outline, stray pixels, parts that float or do not join, shapes
+that do not read as what was asked, uneven shading, colours that disappear into each other. Fix
+those and keep what already works, the canvas size included. Reply with only the whole corrected
+script in a ```js block; if nothing is wrong, reply with the script unchanged.
+
+The script keeps these rules:
+""" + PIXEL_BRIEF
+
+PIXEL_CHECKED = {
+    "inputs": PIXEL_AGENT["inputs"],
+    "nodes": [
+        *PIXEL_AGENT["nodes"],
+        {"id": "larger", "type": "image.resize", "params": {"scale": 12, "filter": "nearest"}},
+        {"id": "reviewer", "type": "agent.run",
+         "params": {"prompt": {"input": "asked"}, "instructions": PIXEL_REVIEW}},
+        {"id": "final", "type": "image.pixel_script"},
+    ],
+    "edges": [
+        *PIXEL_AGENT["edges"],
+        {"source": "draw", "sourcePort": "image", "target": "larger", "targetPort": "image"},
+        {"source": "larger", "sourcePort": "image", "target": "reviewer", "targetPort": "context_1"},
+        {"source": "writer", "sourcePort": "text", "target": "reviewer", "targetPort": "context_2"},
+        {"source": "reviewer", "sourcePort": "text", "target": "final", "targetPort": "code"},
+    ],
+}
+
 TEMPLATES = {t.id: t for t in (
     Template("prop-3d", "prop-3d", "prop", "Prop from a built-in shape",
              "Make a simple shape in Blender, clean it up, check it and package it."),
@@ -129,6 +159,9 @@ TEMPLATES = {t.id: t for t in (
     Template("pixel-art-agent", "", "sprite", "Pixel art drawn by an agent",
              "An agent writes a drawing script and pixel-engine draws it. Needs pixel-engine and an agent.",
              graph=PIXEL_AGENT),
+    Template("pixel-art-checked", "", "sprite", "Pixel art drawn and checked by an agent",
+             "An agent draws, looks at the picture and corrects it. Needs pixel-engine and an agent "
+             "whose model reads pictures.", graph=PIXEL_CHECKED),
     Template("pixel-art-script", "", "sprite", "Pixel art from a script",
              "pixel-engine draws your script. Needs pixel-engine.", graph=PIXEL_SCRIPT),
     Template("tileset-2d", "tileset-2d", "sprite", "Tileset from a list",
