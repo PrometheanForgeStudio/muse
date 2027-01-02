@@ -1,10 +1,13 @@
 # Changelog
 
-## 0.5.0
+## 0.6.0
 
 - pixel-engine (2080online/pixel-engine, GPL-2.0-only) as a download, pinned by checksum. No build for Intel Macs. The app decides who gets its MCP tools.
 - A `image.pixel_script` workflow node that draws pixel art from a script, typed or wired from an
   agent, and two workflows that use it. A script reads and writes only its own stage folder.
+
+## 0.5.0
+
 - Fixed: a Blender script left Python caches in the installed plugin, and the app then took it for
   changed: its pages and menu entries went away, and it would not load at the next start.
 - The Files and Reviews pages and their sidebar entries are the plugin's. It needs an app that shares
